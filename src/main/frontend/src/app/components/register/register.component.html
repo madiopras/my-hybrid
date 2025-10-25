@@ -1,0 +1,155 @@
+<div class="register-container">
+  <div class="register-wrapper">
+    <mat-card class="register-card">
+      <mat-card-header class="register-header">
+        <div class="header-content">
+          <mat-icon class="header-icon">person_add</mat-icon>
+          <h2 class="header-title">Daftar Akun Baru</h2>
+          <p class="header-subtitle">Buat akun baru untuk mengakses aplikasi</p>
+        </div>
+      </mat-card-header>
+      
+      <mat-card-content class="register-content">
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+          <!-- Name Fields -->
+          <div class="name-fields">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Nama Depan</mat-label>
+              <input
+                matInput
+                type="text"
+                formControlName="firstName"
+                placeholder="Nama depan"
+              >
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error *ngIf="getFieldError('firstName')">
+                {{ getFieldError('firstName') }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Nama Belakang</mat-label>
+              <input
+                matInput
+                type="text"
+                formControlName="lastName"
+                placeholder="Nama belakang"
+              >
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error *ngIf="getFieldError('lastName')">
+                {{ getFieldError('lastName') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Username -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Username</mat-label>
+            <input
+              matInput
+              type="text"
+              formControlName="username"
+              placeholder="Username"
+              (blur)="checkUsernameAvailability()"
+            >
+            <mat-icon matPrefix>alternate_email</mat-icon>
+            <mat-spinner *ngIf="usernameChecking" matSuffix diameter="20"></mat-spinner>
+            <mat-error *ngIf="getFieldError('username')">
+              {{ getFieldError('username') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="email@example.com"
+              (blur)="checkEmailAvailability()"
+            >
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-spinner *ngIf="emailChecking" matSuffix diameter="20"></mat-spinner>
+            <mat-error *ngIf="getFieldError('email')">
+              {{ getFieldError('email') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Password -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              type="password"
+              formControlName="password"
+              placeholder="Password minimal 6 karakter"
+            >
+            <mat-icon matPrefix>lock</mat-icon>
+            <mat-error *ngIf="getFieldError('password')">
+              {{ getFieldError('password') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Confirm Password -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Konfirmasi Password</mat-label>
+            <input
+              matInput
+              type="password"
+              formControlName="confirmPassword"
+              placeholder="Ulangi password"
+            >
+            <mat-icon matPrefix>lock</mat-icon>
+            <mat-error *ngIf="getFieldError('confirmPassword')">
+              {{ getFieldError('confirmPassword') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Error Message -->
+          <div class="error-message" *ngIf="errorMessage">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+
+          <!-- Success Message -->
+          <div class="success-message" *ngIf="successMessage">
+            <mat-icon>check_circle</mat-icon>
+            <span>{{ successMessage }}</span>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            class="register-button"
+            [disabled]="isLoading"
+          >
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            <mat-icon *ngIf="!isLoading">person_add</mat-icon>
+            <span>{{ isLoading ? 'Mendaftar...' : 'Daftar' }}</span>
+          </button>
+
+          <!-- Login Link -->
+          <div class="login-link">
+            <p>
+              Sudah punya akun?
+              <a routerLink="/login" class="link">
+                <strong>Masuk di sini</strong>
+              </a>
+            </p>
+          </div>
+
+          <!-- Logout Button (for testing) -->
+          <div class="logout-section" *ngIf="isLoggedIn()">
+            <button mat-stroked-button color="warn" (click)="logout()" class="logout-button">
+              <mat-icon>logout</mat-icon>
+              <span>Logout</span>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

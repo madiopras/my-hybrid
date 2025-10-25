@@ -1,0 +1,118 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <mat-card class="login-card fade-in-up">
+      <mat-card-header class="login-header">
+        <div class="header-content">
+          <div class="logo-container">
+            <mat-icon class="header-icon">rocket_launch</mat-icon>
+          </div>
+          <div class="header-text">
+            <h2 class="header-title">Welcome Back</h2>
+            <p class="header-subtitle">Sign in to your account</p>
+          </div>
+        </div>
+      </mat-card-header>
+      
+      <mat-card-content class="login-content">
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+          <!-- Username or Email -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Username or Email</mat-label>
+            <input
+              matInput
+              type="text"
+              formControlName="usernameOrEmail"
+              placeholder="Enter your username or email"
+              matTooltip="Enter your registered username or email address"
+            >
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-error *ngIf="getFieldError('usernameOrEmail')">
+              {{ getFieldError('usernameOrEmail') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Password -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              type="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              matTooltip="Enter your account password"
+            >
+            <mat-icon matPrefix>lock</mat-icon>
+            <mat-error *ngIf="getFieldError('password')">
+              {{ getFieldError('password') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Error Message -->
+          <div class="error-message" *ngIf="errorMessage">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            class="login-button"
+            [disabled]="isLoading"
+            matRipple
+          >
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            <mat-icon *ngIf="!isLoading">login</mat-icon>
+            <span>{{ isLoading ? 'Signing in...' : 'Sign In' }}</span>
+          </button>
+
+          <mat-divider class="divider"></mat-divider>
+
+          <!-- Register Link -->
+          <div class="register-link">
+            <p>
+              Don't have an account?
+              <a routerLink="/register" class="link" matTooltip="Create a new account">
+                <strong>Sign up here</strong>
+              </a>
+            </p>
+          </div>
+
+          <!-- Logout Button (for testing) -->
+          <div class="logout-section" *ngIf="isLoggedIn()">
+            <button mat-stroked-button color="warn" (click)="logout()" class="logout-button">
+              <mat-icon>logout</mat-icon>
+              <span>Logout</span>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Demo Account Info -->
+    <mat-card class="demo-card fade-in-up">
+      <mat-card-content>
+        <div class="demo-content">
+          <mat-icon class="demo-icon">info</mat-icon>
+          <div class="demo-text">
+            <h6>Demo Account</h6>
+            <p>Use these credentials to test the application:</p>
+            <div class="demo-credentials">
+              <mat-chip-set>
+                <mat-chip color="primary" selected>
+                  <mat-icon matChipAvatar>person</mat-icon>
+                  Username: admin
+                </mat-chip>
+                <mat-chip color="accent" selected>
+                  <mat-icon matChipAvatar>lock</mat-icon>
+                  Password: password
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

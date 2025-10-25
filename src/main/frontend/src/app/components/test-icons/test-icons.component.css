@@ -1,0 +1,43 @@
+.test-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.icon-test, .css-test {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: white;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+
+.icon-item mat-icon,
+.icon-item .material-icons {
+  font-size: 2rem;
+  color: #667eea;
+}
+
+.icon-item span {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+}
